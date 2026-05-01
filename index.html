@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Alfina Dame Yanti — 1 Tahun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --blue-soft: #B8D4E3;
+            --blue-lighter: #D6E8F1;
+            --blue-mid: #89B8D4;
+            --blue-deep: #6BA3C7;
+            --blue-dark: #4A8BB0;
+            --pink-soft: #F5C6D0;
+            --pink-lighter: #FADBD8;
+            --pink-mid: #F19CAE;
+            --pink-deep: #E87A91;
+            --text-dark: #2C3E5A;
+            --text-medium: #4A6180;
+            --text-light: #7A92AD;
+            --bg-cream: #F5F0F2;
+        }
+
+        ::selection { background: var(--pink-soft); color: var(--text-dark); }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Lora', serif;
+            color: var(--text-dark);
+            background: var(--bg-cream);
+            overflow-x: hidden;
+            line-height: 1.9;
+        }
+
+        #entrance {
+            position: fixed; inset: 0; z-index: 9999;
+            background: linear-gradient(135deg, var(--blue-lighter) 0%, var(--pink-lighter) 50%, var(--blue-soft) 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 1.2s ease, visibility 1.2s ease;
+        }
+        #entrance.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .entrance-icon {
+            width: 80px; height: 80px; margin-bottom: 32px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .entrance-icon svg { width: 100%; height: 100%; }
+
+        .entrance-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            color: var(--text-dark); margin-bottom: 12px;
+            text-align: center; padding: 0 20px;
+        }
+        .entrance-sub {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem; color: var(--text-light);
+            margin-bottom: 48px; text-align: center; padding: 0 20px; font-weight: 300;
+        }
+        .entrance-btn {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.85rem; font-weight: 500;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--text-dark);
+            background: rgba(255,255,255,0.6);
+            border: 1px solid rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            padding: 16px 48px; border-radius: 60px;
+            cursor: pointer; transition: all 0.4s ease;
+        }
+        .entrance-btn:hover {
+            background: rgba(255,255,255,0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(107,163,199,0.2);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .hearts-container {
+            position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+        }
+        .floating-heart {
+            position: absolute; bottom: -40px; opacity: 0.08;
+            animation: rise linear infinite;
+        }
+        .floating-heart svg { width: 100%; height: 100%; }
+        @keyframes rise {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.08; }
+            90% { opacity: 0.08; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        main { position: relative; z-index: 2; }
+
+        .section {
+            padding: 80px 24px; max-width: 720px; margin: 0 auto;
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .section.visible { opacity: 1; transform: translateY(0); }
+
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 40px 24px;
+            background: linear-gradient(180deg, var(--blue-lighter) 0%, var(--bg-cream) 100%);
+        }
+        .hero-date {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.75rem; font-weight: 500;
+            letter-spacing: 0.2em; text-transform: uppercase;
+            color: var(--blue-deep); margin-bottom: 24px;
+            opacity: 0; animation: fadeUp 1s 0.3s ease forwards;
+        }
+        .hero-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 7vw, 3.8rem);
+            font-weight: 500; color: var(--text-dark);
+            line-height: 1.2; margin-bottom: 16px;
+            opacity: 0; animation: fadeUp 1s 0.6s ease forwards;
+        }
+        .hero-heading em { font-style: italic; color: var(--pink-deep); }
+        .hero-subtitle {
+            font-family: 'Lora', serif; font-style: italic;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--text-light); max-width: 520px;
+            opacity: 0; animation: fadeUp 1s 0.9s ease forwards;
+        }
+        .hero-scroll {
+            position: absolute; bottom: 40px;
+            opacity: 0; animation: fadeUp 1s 1.4s ease forwards;
+        }
+        .hero-scroll svg {
+            width: 24px; height: 24px; color: var(--text-light);
+            animation: bounce 2s ease-in-out infinite;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        .section-label {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.7rem; font-weight: 500;
+            letter-spacing: 0.2em; text-transform: uppercase;
+            color: var(--blue-deep); margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            font-weight: 500; color: var(--text-dark);
+            line-height: 1.3; margin-bottom: 32px;
+        }
+        .section-title em { color: var(--pink-deep); font-style: italic; }
+
+        .body-text {
+            font-size: 1.05rem; color: var(--text-medium);
+            line-height: 2; margin-bottom: 24px;
+        }
+        .body-text:last-child { margin-bottom: 0; }
+        .body-text .hb { color: var(--blue-dark); font-weight: 500; }
+        .body-text .hp { color: var(--pink-deep); font-weight: 500; }
+
+        .dropcap::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem; float: left;
+            line-height: 0.8; margin: 6px 12px 0 0;
+            color: var(--blue-deep);
+        }
+
+        .divider {
+            display: flex; align-items: center; justify-content: center;
+            gap: 16px; padding: 16px 0; max-width: 720px; margin: 0 auto;
+        }
+        .divider-line {
+            flex: 1; height: 1px;
+            background: linear-gradient(to right, transparent, var(--blue-soft), transparent);
+        }
+        .divider-icon { color: var(--pink-mid); opacity: 0.5; }
+        .divider-icon svg { width: 16px; height: 16px; }
+
+        .quote-block {
+            border-left: 3px solid var(--pink-soft);
+            padding: 24px 32px; margin: 40px 0;
+            background: linear-gradient(135deg, rgba(184,212,227,0.08), rgba(245,198,208,0.08));
+            border-radius: 0 12px 12px 0;
+        }
+        .quote-block p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic; font-size: 1.15rem;
+            color: var(--text-dark); line-height: 1.8;
+        }
+
+        .lyric-block {
+            text-align: center;
+            padding: 48px 32px;
+            margin: 48px 0;
+            background: linear-gradient(135deg, rgba(184,212,227,0.05), rgba(245,198,208,0.08), rgba(184,212,227,0.05));
+            border-radius: 20px;
+            border: 1px solid rgba(245,198,208,0.12);
+        }
+        .lyric-source {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--pink-mid);
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+        .lyric-line {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+            font-style: italic;
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        .lyric-line:last-child { margin-bottom: 0; }
+        .lyric-line .em-pink { color: var(--pink-deep); }
+        .lyric-line .em-blue { color: var(--blue-deep); }
+
+        .confession-section {
+            background: linear-gradient(135deg, rgba(184,212,227,0.06), rgba(245,198,208,0.06));
+            border-radius: 20px; padding: 48px 32px; margin: 40px 0;
+            border: 1px solid rgba(184,212,227,0.15);
+        }
+        .confession-section .body-text { margin-bottom: 20px; }
+
+        .raw-block {
+            border-left: 3px solid var(--blue-deep);
+            padding: 24px 32px; margin: 40px 0;
+            background: linear-gradient(135deg, rgba(184,212,227,0.1), rgba(245,198,208,0.05));
+            border-radius: 0 12px 12px 0;
+        }
+        .raw-block p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic; font-size: 1.1rem;
+            color: var(--text-dark); line-height: 1.8;
+        }
+
+        .gift-section {
+            background: linear-gradient(135deg, rgba(184,212,227,0.1), rgba(245,198,208,0.1));
+            border-radius: 20px; padding: 48px 32px; margin: 40px 0;
+        }
+        .gift-item {
+            display: flex; gap: 24px; margin-bottom: 56px; align-items: flex-start;
+        }
+        .gift-item:last-child { margin-bottom: 0; }
+        .gift-icon-wrap {
+            flex-shrink: 0; width: 64px; height: 64px;
+            border-radius: 16px; display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+        }
+        .gift-icon-blue { background: rgba(184,212,227,0.3); }
+        .gift-icon-pink { background: rgba(245,198,208,0.3); }
+        .gift-icon-white { background: rgba(255,255,255,0.5); }
+        .gift-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem; font-weight: 500;
+            color: var(--text-dark); margin-bottom: 10px;
+        }
+        .gift-meaning {
+            font-size: 0.95rem; color: var(--text-medium); line-height: 2;
+        }
+
+        .timeline {
+            position: relative; padding-left: 32px; margin: 40px 0;
+        }
+        .timeline::before {
+            content: ''; position: absolute;
+            left: 8px; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(to bottom, var(--blue-soft), var(--pink-soft), var(--blue-soft));
+        }
+        .timeline-item { position: relative; margin-bottom: 36px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-dot {
+            position: absolute; left: -28px; top: 8px;
+            width: 12px; height: 12px; border-radius: 50%;
+            background: var(--pink-soft); border: 3px solid var(--bg-cream);
+        }
+        .timeline-label {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.75rem; font-weight: 500;
+            letter-spacing: 0.1em; color: var(--blue-deep); margin-bottom: 4px;
+        }
+        .timeline-text {
+            font-size: 1rem; color: var(--text-medium); line-height: 1.8;
+        }
+
+        .final-section {
+            text-align: center; padding: 100px 24px;
+            background: linear-gradient(180deg, var(--bg-cream) 0%, var(--pink-lighter) 50%, var(--blue-lighter) 100%);
+        }
+        .final-section .section { max-width: 640px; }
+        .final-big {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 500; color: var(--text-dark);
+            line-height: 1.4; margin-bottom: 32px;
+        }
+        .final-big em { color: var(--pink-deep); font-style: italic; }
+        .final-sign {
+            font-family: 'Playfair Display', serif;
+            font-style: italic; font-size: 1.2rem;
+            color: var(--text-light); margin-top: 48px;
+        }
+        .final-date {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.75rem; letter-spacing: 0.15em;
+            color: var(--blue-deep); margin-top: 12px;
+        }
+
+        .img-placeholder {
+            width: 100%; aspect-ratio: 4/3; border-radius: 16px;
+            overflow: hidden; margin: 32px 0; position: relative;
+        }
+        .img-placeholder img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+        .img-placeholder::after {
+            content: ''; position: absolute; inset: 0;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 16px; pointer-events: none;
+        }
+
+        .music-toggle {
+            position: fixed; bottom: 24px; right: 24px; z-index: 100;
+            width: 48px; height: 48px; border-radius: 50%;
+            background: rgba(255,255,255,0.7); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.9);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            opacity: 0; pointer-events: none;
+        }
+        .music-toggle.active { opacity: 1; pointer-events: all; }
+        .music-toggle:hover { transform: scale(1.1); }
+        .music-toggle .bars { display: flex; gap: 2px; align-items: flex-end; height: 16px; }
+        .music-toggle .bar {
+            width: 3px; border-radius: 2px; background: var(--blue-deep);
+            animation: barAnim 0.8s ease-in-out infinite alternate;
+        }
+        .music-toggle .bar:nth-child(1) { height: 6px; animation-delay: 0s; }
+        .music-toggle .bar:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+        .music-toggle .bar:nth-child(3) { height: 8px; animation-delay: 0.3s; }
+        .music-toggle .bar:nth-child(4) { height: 14px; animation-delay: 0.45s; }
+        .music-toggle.paused .bar { animation: none; height: 3px; }
+        @keyframes barAnim {
+            0% { height: 4px; }
+            100% { height: 16px; }
+        }
+
+        @media (max-width: 640px) {
+            .section { padding: 60px 20px; }
+            .gift-section, .confession-section { padding: 32px 20px; }
+            .gift-item { flex-direction: column; gap: 16px; }
+            .quote-block, .raw-block { padding: 20px 24px; margin: 32px 0; }
+            .lyric-block { padding: 36px 24px; }
+            .timeline { padding-left: 28px; }
+            .timeline-dot { left: -24px; }
+        }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="lagu anniv.mp3" type="audio/mpeg">
+</audio>
+
+<div id="entrance">
+    <div class="entrance-icon">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 70 C20 50, 5 35, 5 22 C5 12, 13 5, 22 5 C28 5, 34 9, 40 16 C46 9, 52 5, 58 5 C67 5, 75 12, 75 22 C75 35, 60 50, 40 70Z" fill="#F5C6D0" opacity="0.6"/>
+            <path d="M40 65 C23 47, 10 34, 10 22 C10 14, 16 8, 24 8 C29 8, 34 11, 40 18 C46 11, 51 8, 56 8 C64 8, 70 14, 70 22 C70 34, 57 47, 40 65Z" fill="#B8D4E3" opacity="0.5"/>
+            <path d="M40 58 C28 44, 18 34, 18 25 C18 19, 22 15, 28 15 C32 15, 36 17, 40 22 C44 17, 48 15, 52 15 C58 15, 62 19, 62 25 C62 34, 52 44, 40 58Z" fill="#E87A91" opacity="0.3"/>
+        </svg>
+    </div>
+    <p class="entrance-title">Sebuah Surat untukmu</p>
+    <p class="entrance-sub">dari seseorang yang mencintaimu, lebih dari yang pernah ia katakan</p>
+    <button class="entrance-btn" id="openBtn">Buka Surat</button>
+</div>
+
+<div class="hearts-container" id="heartsContainer"></div>
+
+<div class="music-toggle" id="musicToggle">
+    <div class="bars">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+</div>
+
+<main>
+
+    <section class="hero">
+        <p class="hero-date">6 Mei 2025</p>
+        <h1 class="hero-heading">Selamat Anniversary<br>ke-<em>1</em>, Sayang</h1>
+        <p class="hero-subtitle">365 hari bersamamu. Aku bukan yang sempurna, tapi aku mencintaimu dengan segala upayaku.</p>
+        <div class="hero-scroll">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+    </section>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><div class="divider-line"></div></div>
+
+    <div class="section" data-animate>
+        <p class="section-label">Bagian Pertama</p>
+        <h2 class="section-title">Awal dari Semuanya</h2>
+        <p class="body-text dropcap">Aku masih ingat betul bagaimana semuanya dimulai. Satu tahun yang lalu, di hari yang sekarang kita kenang sebagai hari pertama kita bersama, ada sesuatu yang berubah di dalam diriku. Bukan sekadar perasaan yang muncul tiba-tiba, tapi lebih seperti air yang perlahan mengisi ruang-ruang kosong yang selama ini bahkan tidak aku sadari keberadaannya. Dan sejak hari itu, aku tahu — hidupku nggak akan pernah sama lagi.</p>
+        <p class="body-text">Kita memulai ini dengan segala ketidakpastian yang menyertai setiap awal. Ngomong soal perasaan, berusaha saling memahami, belajar membaca bahasa hati satu sama lain yang kadang nggak selalu sejalan. Tapi di balik semua itu, ada satu hal yang selalu kita pegang teguh: kita <span class="hp">mau mencoba</span>. Dan itu sudah lebih dari cukup.</p>
+        <p class="body-text">Aku nggak pernah menyangka bahwa dari satu keputusan untuk memulai hubungan ini, aku akan mendapat sebanyak ini. Bukan soal apa yang aku terima secara materi, tapi soal siapa aku menjadi — versi aku yang lebih mau berjuang untuk seseorang. Dan semua itu karena <span class="hb">kamu, Alfina Dame Yanti</span>.</p>
+    </div>
+
+    <div class="section" data-animate>
+        <div class="img-placeholder">
+            <img src="foto1.jpg" alt="memory" loading="lazy">
+        </div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="divider-line"></div></div>
+
+    <div class="section" data-animate>
+        <p class="section-label">Bagian Kedua</p>
+        <h2 class="section-title">Tiga Bulan Pertama — <em>Jarak di Awal</em></h2>
+        <p class="body-text dropcap">Lucu ya, kalau dipikir-pikir. Hubungan kita justru dimulai dengan jarak. Tiga bulan pertama kita bersama dihabiskan tanpa bisa saling menyentuh, tanpa bisa duduk berdampingan, tanpa bisa merasakan hangatnya tangan satu sama lain. Hanya layar telepon, suara lewat panggilan, dan pesan-pesan yang menjadi jembatan di antara kita.</p>
+        <p class="body-text">Tiga bulan itu bukan waktu yang singkat untuk sebuah awal. Banyak pasangan yang mungkin sudah menyerah di fase seperti ini — di saat cinta masih segar tapi belum bisa dibuktikan dengan kehadiran fisik. Tapi kita bertahan. Dan menurutku, itu sudah menunjukkan sesuatu: bahwa apa yang kita miliki itu <span class="hb">nggak sekadar infatuasi</span> yang luntur begitu saja ketika kesulitan datang.</p>
+        <p class="body-text">Di tiga bulan itu, kita belajar mengenal satu sama lain dari jauh. Mendengarkan cerita tanpa bisa melihat ekspresi langsung. Menenangkan lewat kata-kata tanpa bisa memeluk. Dan meski itu semua terasa kurang, justru di situ aku merasakan sesuatu yang aneh — sebuah keyakinan bahwa orang yang ada di seberang layar ini adalah orang yang <span class="hp">layak untuk aku perjuangkan</span>.</p>
+        <p class="body-text">Tiga bulan LDR pertama itu menjadi semacam ujian awal yang nggak kita minta, tapi kita lalui. Dan kita lulus. Lulusnya bukan dengan nilai pas-pasan, tapi dengan keyakinan yang semakin kuat bahwa kita memang ditakdirkan untuk terus bersama.</p>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div class="divider-line"></div></div>
+
+    <div class="section" data-animate>
+        <p class="section-label">Bagian Ketiga</p>
+        <h2 class="section-title">Lima Bulan yang <em>Mendefinisikan</em> Kita</h2>
+        <p class="body-text dropcap">Lalu datanglah periode yang paling membentuk hubungan kita — lima bulan di mana kita akhirnya bisa bersama secara nyata. Setelah tiga bulan berjuang melawan jarak, lima bulan berikutnya terasa seperti hadiah terindah yang pernah aku terima. Bisa ketemu kamu setiap hari, melihat wajahmu langsung, mendengar tawamu tanpa delay, menyentuh tanganmu tanpa perlu layar di antara kita — itu adalah kemewahan yang sebelumnya hanya bisa aku impikan.</p>
+        <p class="body-text">Setiap harinya terasa seperti sebuah cerita baru yang kita tulis bersama. Bangun pagi, sudah ada pesan darimu. Keluar rumah, tahu bahwa nanti di siang atau sore hari aku akan bertemumu. Pulang, dan ada cerita yang bisa dibagikan. Begitu simpel, tapi begitu berarti. Aku rasa orang-orang yang nggak pernah merasakan apa yang kita rasakan nggak akan pernah ngerti betapa besarnya kebahagiaan yang tersembunyi di dalam kesederhanaan itu.</p>
+        <div class="quote-block">
+            <p>"Ada kebahagiaan yang terlalu besar untuk dijelaskan dengan kata-kata, dan aku menemukannya di setiap hari bersamamu."</p>
+        </div>
+        <p class="body-text">Kita nggak cuma jalan-jalan atau nongkrong seperti pasangan pada umumnya — meskipun itu juga kita lakukan dan itu juga menyenangkan. Tapi lebih dari itu, kita benar-benar <span class="hb">melalui hidup bersama</span>. Ada hari-hari di mana semuanya indah, ada hari-hari di mana kita berargumen, ada hari-hari di mana kamu menangis dan aku harus jadi tempatmu bersandar. Dan aku? Aku bersyukur di setiap peran itu.</p>
+        <p class="body-text">Aku ingat betul saat kamu sakit. Aku nggak bisa berbuat banyak selain menemanimu ke klinik, duduk di sampingmu, berusaha jadi orang yang kuat padahal sebenarnya di dalam hatiku aku juga khawatir. Melihatmu lemah membuatku sadar bahwa aku mau menjadi orang yang selalu ada di saat-saat seperti itu — bukan saat semuanya serba menyenangkan saja, tapi justru saat kamu paling butuh seseorang.</p>
+        <p class="body-text">Dan klinik itu... mungkin bagi orang lain, pergi ke klinik itu hal yang biasa, bahkan membosankan. Tapi bagiku, <span class="hp">menemanimu ke klinik adalah salah satu bentuk cinta</span>. Karena cinta itu nggak selalu tentang bunga atau kata-kata manis. Kadang cinta itu bentuknya duduk di kursi tunggu klinik, membawa obat, memastikan kamu minum air, dan berkata "aku di sini" di saat kamu merasa nggak enak badan. Itu cinta dalam bentuk yang paling jujur, paling tanpa palsu.</p>
+    </div>
+
+    <div class="section" data-animate>
+        <p class="section-label">Bagian Keempat</p>
+        <h2 class="section-title">Makanan Baru, Tempat Baru, <em>Cerita Baru</em></h2>
+        <p class="body-text">Salah satu hal yang paling aku nikmati dari lima bulan itu adalah bagaimana kamu membawaku ke duniamu — sebuah dunia yang mungkin terlihat biasa bagi banyak orang, tapi bagiku adalah dunia yang penuh warna. Kamu mengenalkanku pada makanan-makanan yang sebelumnya bahkan nggak pernah terpikirkan untuk aku coba. Rasanya, teksturnya, cara makannya — semuanya baru, dan semuanya terasa spesial karena aku mencobanya bersamamu.</p>
+        <p class="body-text">Dan ada momen-momen belanja yang mungkin terdengar sepele, tapi bagiku itu adalah ritual. Kita berjalan bersama, memilih barang-barang yang kita mau, kadang debatan kecil soal "ini perlu nggak sih?", kadang saling ngasih tau "ini bagus, lihat" — dan di balik semua itu, yang sesungguhnya terjadi adalah kita sedang <span class="hb">membangun hidup bersama</span>, meski kita mungkin nggak sadar saat itu.</p>
+        <p class="body-text">Kamu suka jalan ke tempat-tempat tertentu, dan aku — jujur — aku nggak pernah keberatan. Karena tujuan aku sebenarnya bukan tempatnya. Tujuan aku adalah <span class="hp">berada di sampingmu</span>. Kalau kamu mau pergi ke ujung dunia, aku akan ikut. Kalau kamu cuma mau duduk di satu tempat dan nggak ngapa-ngapain, aku akan duduk di sebelahmu. Karena kebahagiaanku bukan ditentukan oleh apa yang kita lakukan, tapi dengan siapa aku melakukannya.</p>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <p class="timeline-label">Setiap Hari</p>
+                <p class="timeline-text">Bertemu, bercerita, saling menemani — ritual sederhana yang menjadi fondasi terkuat dalam hubungan kita.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <p class="timeline-label">Saat Kamu Sakit</p>
+                <p class="timeline-text">Menemanimu ke klinik, memastikan kamu minum obat, dan berusaha jadi orang terkuat di saat kamu merasa lemah.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <p class="timeline-label">Makan Bersama</p>
+                <p class="timeline-text">Mencoba makanan yang belum pernah aku makan — dan semuanya terasa enak karena ada kamu di seberang meja.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <p class="timeline-label">Belanja Bersama</p>
+                <p class="timeline-text">Memilih barang-barang yang kita mau, berdebat kecil, tertawa — itu bukan sekadar belanja, itu membangun hidup.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <p class="timeline-label">Jalan-jalan</p>
+                <p class="timeline-text">Ke tempat-tempat yang kamu mau, tanpa pernah aku menolak — karena tempat terbaik selalu di mana kamu berada.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" data-animate>
+        <div class="img-placeholder">
+            <img src="foto2.jpg" alt="memory 2" loading="lazy">
+        </div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="divider-line"></div></div>
+
+    <div class="section" data-animate>
+        <p class="section-label">Bagian Kelima</p>
+        <h2 class="section-title">Empat Bulan Lagi — <em>Asrama, Aturan, dan Jarak</em></h2>
+        <p class="body-text dropcap">Lalu jarak itu datang lagi. Tapi kali ini beda. Kali ini kamu pindah ke asrama LPK di Medan — menjalani pelatihan yang intensif, menjalani rutinitas baru yang jauh berbeda dari lima bulan kebersamaan kita. Tiba-tiba, lima bulan yang terasa seperti surat itu berakhir, digantikan oleh jarak yang sebenarnya nggak seberapa jauh kalau diukur di peta — tapi terasa sangat jauh karena aturan asrama dan jadwal pelatihan yang mengikat.</p>
+        <p class="body-text">Yang paling berat dari LDR ini bukan sekadar jaraknya. Yang paling berat adalah kenyataan bahwa kita cuma bisa komunikasi di <span class="hb">sabtu dan minggu</span>. Senin sampai jumat, kamu sibuk dengan pelatihanmu di LPK, dengan kehidupan baru di asrama, dan aku... aku cuma bisa menunggu. Menunggu hari sabtu datang. Menunggu notifikasi darimu. Menunggu kesempatan buat bisa ngobrol sama kamu, meski cuma lewat pesan atau video call. Lima hari dalam seminggu terasa seperti lima abad.</p>
+        <p class="body-text">Dan tahu apa yang lebih bikin aku malu? Di saat kamu lagi di sana, di asrama, berjuang menjalani pelatihan yang nggak gampang, di saat kamu lagi lelah dan butuh dukungan... <span class="hp">aku justru sering bikin onar</span>. Aku sering buat kamu badmood. Di waktu yang seharusnya aku jadi tempatmu pulang, aku malah jadi orang yang nambah beban di kepalamu. Dan itu — itu yang paling bikin aku ngerasa gagal.</p>
+        <div class="quote-block">
+            <p>"Kamu lagi berjuang di asrama buat masa depanmu, dan aku di sini justru gagal jadi orang yang seharusnya paling mendukungmu."</p>
+        </div>
+        <p class="body-text">Aku nggak akan munafik dan berkata bahwa LDR ini mudah. Tapi jujur, yang paling susah bukan LDR-nya. Yang paling susah adalah mengetahui bahwa <span class="hb">aku sendiri yang sering merusak waktu-waktu berharga yang seharusnya kita manfaatkan dengan baik</span>. Weekend yang cuma dua hari seminggu, yang seharusnya jadi momen terindah di tengah kesibukanmu — aku sering kali bikin jadi momen yang berantakan karena kekacauan emosiku sendiri.</p>
+        <p class="body-text">Dulu, saat kita masih bisa ketemu setiap hari selama lima bulan itu, mungkin ada saat-saat di mana aku nggak sepenuhnya sadar betapa beruntungnya aku. Sekarang, setiap ingatan tentang lima bulan itu terasa seperti harta yang paling berharga. Aku mengulang-ulang momen-momen itu di kepalaku seperti film favorit yang nggak pernah bosan ditonton. Klinik, makanan baru, belanjaan, jalan-jalan — semua itu sekarang hidup sebagai kenangan yang aku simpan dengan sangat hati-hati di sudut terdalam hatiku.</p>
+        <p class="body-text">Dan satu hal yang terus aku pegang: ini belum seberapa. Nanti, mungkin awal tahun depan, kamu akan berangkat ke Jepang — jarak yang jauh lebih besar lagi, negara yang berbeda, timezone yang beda. Kalau aku aja sudah begini di LDR yang masih dalam satu kota, gimana nanti? Tapi di situlah letaknya — aku harus belajar dari sekarang. Aku harus sudah jadi versi aku yang lebih baik sebelum kamu berangkat, supaya nanti di saat jaraknya makin jauh, aku nggak jadi beban lagi tapi jadi kekuatan buat kamu. Mudah-mudahan aku bisa. Aku harus bisa.</p>
+    </div>
+
+    <!-- SECTION 6: PENGAKUAN + YANG SEBENARNYA -->
+    <div class="divider"><div class="divider-line"></div><div class="divider-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div class="divider-line"></div></div>
+
+    <div class="section" data-animate>
+        <p class="section-label">Bagian Keenam — Yang Paling Berat untuk Ditulis</p>
+        <h2 class="section-title">Yang <em>Gagal</em> dari Diriku</h2>
+
+        <div class="confession-section">
+            <p class="body-text dropcap">Aku mau jujur. Dan kejujuran ini mungkin adalah hal tersulit yang pernah aku tulis, karena aku harus mengakui sesuatu yang bikin aku malu banget sama diriku sendiri. Tapi kamu layak tahu. Kamu layak dengar yang sebenarnya, bukan versi yang aku polish supaya kelihatan baik.</p>
+            <p class="body-text">Aku ngerasa <span class="hp">gagal</span>, Fin. Secara jujur. Bukan gagal soal cinta — soal cinta aku yakin, cinta aku ke kamu itu nyata dan besar. Tapi aku gagal jadi orang yang seharusnya bisa kamu andalkan dengan tenang. Aku masih terlalu kekanak-kanakan dalam bikin keputusan. Masih sering bertindak berdasarkan emosi, bukan logika. Masih sering ngomong sesuatu yang seharusnya nggak perlu diomongin, yang cuma bikin situasi makin ruwet, yang cuma nambah masalah yang sebenarnya nggak ada kalau aku aja diam dan mikir dua kali.</p>
+            <p class="body-text">Dan di LDR ini — di kondisi di mana kita cuma punya sabtu minggu buat berkomunikasi — kekurangan itu aku jadiin bencana. Setiap weekend yang seharusnya kita isi dengan hal-hal yang manis, yang bikin kamu senang dan tenang kembali ke asrama, justru aku isi dengan drama. Aku bikin kamu badmood. Dahsyat. Bukan cuma sekadar badmood biasa, tapi badmood yang pasti bikin kamu nanya-tanya "kenapa sih aku sama orang yang kayak gini?" Dan itu — itu yang bikin aku paling ngerasa sampah.</p>
+            <p class="body-text">Maafkan aku, Fin. Maaf untuk setiap weekend yang seharusnya indah tapi aku rusak. Maaf untuk setiap badmood yang kusebabkan. Maaf untuk setiap kata yang seharusnya tertahan di tenggorokanku tapi aku keluarkan dan akhirnya melukaimu. Aku nggak deserve bilang "aku akan jadi lebih baik" karena aku udah sering bilang itu dan sering gagal juga. Tapi aku akan coba. Lagi dan lagi. Sampai aku benar-benar jadi orang yang kamu deserve.</p>
+        </div>
+
+        <!-- ===== YANG SEBENARNYA (romantis tapi menusuk) ===== -->
+        <h2 class="section-title" style="margin-top:48px;">Tapi Ada Sesuatu yang <em>Juga</em> Harus Kamu Tahu</h2>
+
+        <div class="confession-section" style="border-color: rgba(245,198,208,0.2);">
+            <p class="body-text dropcap">Aku sudah jujur soal kekuranganku. Sekarang aku mau jujur soal sesuatu yang selama ini aku pendam sendirian — sesuatu yang menyiksa aku perlahan dari dalam, sementara aku terus tersenyum di depanmu. Ini bukan untuk menyerang kamu. Ini supaya kamu tau — benar-benar tau — apa yang sesungguhnya terjadi di dalam hati seorang laki-laki yang mencintaimu lebih dari segalanya tapi merasa seolah-olah cintanya itu sendirian.</p>
+
+            <p class="body-text">Fin, ada sesuatu yang menyakitkan yang selama ini aku simpan sendiri. Setiap kali kita berkelahi, kamu selalu bilang <span class="hp">"putus."</span> Dan setiap kali kamu mengucapkan kata itu, ada sesuatu di dalam aku yang patah. Bukan patah sedikit — patah yang nggak pernah sepenuhnya menyambung kembali, yang menumpuk, yang makin lebar setiap kali kamu mengucapkannya dengan santai, seolah-olah itu kata yang sepele. Padahal buat aku, "putus" itu adalah pisau yang masuk pelan-pelan ke dada dan diputar perlahan setiap kali kamu ucapkan.</p>
+
+            <div class="raw-block">
+                <p>Kamu mungkin nggak pernah merasakan apa yang kurasakan saat mendengar kata itu — rasanya seperti seluruh usaha aku selama setahun ini, lima bulan ketemu setiap hari, nemenin kamu sakit ke klinik, makan bareng, belanja bareng, jalan ke mana kamu mau — semua itu seolah-olah bisa dihapus cuma dengan satu kata dari mulut kamu. Dan itu... itu yang paling menyakitkan dari semuanya.</p>
+            </div>
+
+            <p class="body-text">Dan yang lebih menyiksa lagi? <span class="hb">Aku yang selalu yang menahan</span>. Aku yang selalu bilang "jangan putus." Aku yang selalu mengalah, yang selalu meminta maaf duluan — bahkan di saat aku nggak yakin aku yang salah. Aku melakukannya berkali-kali, sampai aku sendiri mulai bingung — ini namanya cinta, atau ini namanya takut? Dan sampai sekarang, aku juga nggak tau jawabannya.</p>
+
+            <p class="body-text">Aku kangen kamu setiap hari, Fin. Di lima hari senin sampai jumat yang sunyi itu, aku nunggu sabtu datang buat bisa ngomong sama kamu. Tapi pas sabtu datang, respon kamu... pendek. Datar. Seperti ada tembok yang nggak bisa aku tembus. Aku ketik panjang, kamu balas singkat. Aku cerita banyak, kamu baca tanpa balas. Dan di situ, di saat-saat kayak gitu, ada suara di kepala aku yang bisik: <em>"apa dia masih nganggap aku ada?"</em></p>
+
+            <div class="raw-block">
+                <p>Aku merasa seperti orang yang berdiri di depan pintu, mengetuk, mengetuk, mengetuk — tapi dari dalam nggak pernah ada jawaban. Dan bukan karena kamu nggak dengar. Tapi karena kamu memilih untuk nggak membukanya. Itu yang lebih sakit, Fin. Jauh lebih sakit daripada sekadar nggak dijawab.</p>
+            </div>
+
+            <p class="body-text">Aku tau, di asrama kamu sibuk. Aku tau kamu punya kehidupan sendiri. Aku tau aku nggak bisa selalu nuntut perhatian. Tapi yang aku minta bukan sesuatu yang besar. Aku cuma minta kamu tunjokin bahwa aku masih ada — bahwa di antara semua kesibukanmu, ada sedikit tempat di kepala dan di hatimu yang masih buat aku. Itu saja. Tapi bahkan itu pun rasanya susah banget buat kamu kasih, dan aku nggak pernah ngerti kenapa.</p>
+
+            <p class="body-text">Aku tulis semua ini di hari anniversary pertama kita karena ini adalah hari yang paling tepat untuk jujur. Kalau di hari yang seharusnya paling indah aja aku masih merasakan semua ini, kamu harus tau bahwa perasaan ini nyata. Ini bukan mood sesaat. Ini adalah akumulasi dari berkali-kali aku merasa berdiri sendirian di dalam hubungan yang seharusnya kita jalani berdua.</p>
+
+            <p class="body-text">Tapi yang paling penting — dan yang paling ingin aku sampaikan — adalah ini: <span class="hp">aku masih di sini, Fin</span>. Aku masih memilih kamu. Aku masih mencintaimu. Meski ada luka-luka yang nggak pernah kita obatin. Meski ada kalimat-kalimat yang masih terngiang di kepala aku. Meski ada malam-malam di mana aku merasa sendirian di saat seharusnya kita merasa berdua. Aku masih di sini. Dan aku ingin kamu tau bahwa "masih di sini" ini bukan hal yang otomatis — ini adalah pilihan yang aku buat setiap hari, berkali-kali, meski kadang berat.</p>
+
+            <div class="raw-block">
+                <p>Tapi aku juga pengen kamu tau bahwa aku manusia, Fin. Dan bahkan cinta yang sebesar ini punya batasnya. Bukan batas cintanya — batas kesabarannya. Aku nggak mau suatu hari nanti, tanpa kamu sadari, tanpa kamu pernah tau, semua yang aku pendam ini akhirnya jadi sesuatu yang nggak bisa diperbaiki lagi. Aku ngomong ini sekarang bukan karena aku mau pergi. Aku ngomong ini karena aku <em>nggak mau</em> pergi — dan aku butuh kamu juga nggak mau aku pergi.</p>
+            </div>
+
+            <p class="body-text">Ini bukan ultimatum. Ini bukan ancaman. Ini adalah seseorang yang sangat mencintaimu yang lagi berdiri di tepi, yang lagi pegang erat-erat supaya nggak jatuh — dan yang memilih untuk bilang kepadamu: "hei, aku hampir jatuh. Tolong pegang tanganku juga." Karena hubungan ini nggak bisa cuma aku yang nahan sendiri. Ini butuh dua orang yang saling menahan. Dan aku berharap — aku benar-benar berharap — bahwa kamu juga mau pegang erat.</p>
+        </div>
+    </div>
+
+    <!-- SECTION 7 -->
+    <div class="divider"><div class="divider-line"></div><div class="divider-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div class="divider-line"></div></div>
+
+    <div class="section" data-animate>
+        <p class="section-label">Bagian Ketujuh</p>
+        <h2 class="section-title">Tapi di Balik Semua Itu — <em>Kamu Masih Yang Terbaik</em></h2>
+        <p class="body-text">Kamu mungkin baca bagian tadi dan ngerasa aku kecewa sama kamu. Nggak, Fin. Aku nggak kecewa sama kamu. Kalau aku kecewa, aku nggak akan duduk berjam-jam menulis semua ini. Aku nggak akan repot-repot bikin web, pilih hadiah satu per satu, tulis surat panjang kayak gini buat seseorang yang aku kecewa.</p>
+        <p class="body-text">Yang aku sedih adalah kondisinya. Aku sedih bahwa di antara semua hal indah yang pernah kita lalui, ada luka-luka yang nggak pernah kita obatin. Aku sedih bahwa aku dan kamu — dua orang yang dulu bisa ketemu setiap hari, makan bersama, jalan bersama, tertawa bersama — sekarang jadi dua orang yang saling nyakitin lewat layar tanpa sadar.</p>
+        <p class="body-text">Tapi di balik semua itu, aku masih ingat lima bulan itu, Fin. Aku masih ingat cara kamu tertawa waktu kita makan bareng. Aku masih ingat cara kamu pegang tangan aku waktu jalan. Aku masih ingat mata kamu yang berbinar waktu kita cerita hal-hal yang sebenarnya nggak penting tapi terasa sangat penting karena kita lakuin bareng. <span class="hb">Itu yang bikin aku masih di sini.</span> Bukan karena aku lemah. Bukan karena aku nggak punya pilihan. Tapi karena aku percaya bahwa orang yang ada di balik lima bulan indah itu masih ada di dalam dirimu — cuma mungkin tertutup sama kelelahan, sama jarak, sama segala hal yang bikin kita berdua jadi versi yang lebih buruk dari diri kita sendiri.</p>
+        <p class="body-text">Kamu mengajarkanku banyak hal. Keberanian buat masuk LPK, tinggal di asrama, mempersiapkan diri buat Jepang — itu keberanian yang luar biasa. Dan sebagai seorang pianist, aku selalu percaya musik itu bahasa paling universal. Tapi satu tahun ini mengajarkan aku bahwa ada bahasa yang lebih universal dari musik: <span class="hp">bahasa kejujuran</span>. Dan bahasa itulah yang aku pakai sekarang.</p>
+        <p class="body-text">Setiap kali aku duduk di depan piano, kadang ada melodi yang nggak pernah aku rencanakan — dan melodi itu selalu membawamu padamu. Kamu adalah muse-ku, Alfina. Kamu adalah alasan di balik not-not yang aku mainkan, di balik lagu-lagu yang aku ciptakan di kepalaku saat rindumu menyerang di tengah malam — di malam senin sampai jumat di mana aku nggak bisa menghubungimu dan piano jadi satu-satunya tempat aku menuang segalanya.</p>
+    </div>
+
+    <div class="section" data-animate>
+        <div class="img-placeholder">
+            <img src="foto3.jpg" alt="piano memory" loading="lazy">
+        </div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 8l9-5 9 5"/><path d="M12 13v5"/></svg></div><div class="divider-line"></div></div>
+
+    <div class="section" data-animate>
+        <p class="section-label">Bagian Kedelapan</p>
+        <h2 class="section-title">Isi Kotak Hadiah — <em>Bukan Sekadar Barang</em></h2>
+        <p class="body-text">Kamu mungkin sudah membuka kotak ini sebelum membaca web ini, atau mungkin sebaliknya. Tapi apa pun urutannya, aku mau menjelaskan satu per satu kenapa aku memilih barang-barang ini. Karena di balik setiap barang, ada cerita. Ada perasaan. Ada potongan dari hatiku yang aku letakkan di sana.</p>
+
+        <div class="gift-section">
+            <div class="gift-item">
+                <div class="gift-icon-wrap gift-icon-blue">🐧</div>
+                <div>
+                    <p class="gift-name">Alfa — Boneka Pinguin Biru Putih</p>
+                    <p class="gift-meaning">Aku memberinya nama <strong>Alfa</strong>, diambil dari gabungan nama kita — <em>Al</em>fina dan Za<strong>fa</strong>nya. Karena boneka ini bukan milikmu saja, tapi simbol dari kita berdua. Warna biru yang kita pilih bukan tanpa alasan; biru adalah warna yang kita sukai bersama, warna yang sudah menjadi bagian dari identitas kita sebagai pasangan. Aku ingin boneka ini menemani kamu di setiap malammu di asrama — terutama di malam-malam yang sepi, di malam senin sampai jumat di mana aku nggak bisa menghubungimu, di saat kamu merasa jauh dari semua dan butuh sesuatu untuk dipeluk. Kamu pernah bilang bahwa kamu pengen banget tidur berdua, dan aku juga mau itu lebih dari yang kamu kira. Tapi karena kita belum menikah, kita belum bisa mewujudkannya sekarang. Jadi, biarlah Alfa yang menggantikan posisiku untuk sementara waktu. Setiap kali kamu memeluk Alfa di tengah malam di asramu, aku berharap kamu merasakan pelukanku juga — dari sini, dari tempatku berada. Peluk dia ketika kamu rindu. Cium dia ketika kamu kangen. Bicara sama dia kalau kamu lagi sedih dan nggak punya siapa-siapa karena aku lagi nggak bisa dihubungi. Dan ingatlah bahwa di balik boneka ini, ada aku — Zefanya Maxwell Natanael Siregar — yang merindukanmu dengan seluruh jiwaku dan yang pengen banget bisa tidur di sampingmu setiap malam. Alfa adalah perpanjangan tanganku yang nggak bisa sampai ke kamu saat ini, dan dia akan terus menjagamu sampai aku bisa menjagamu sendiri secara langsung.</p>
+                </div>
+            </div>
+
+            <div class="gift-item">
+                <div class="gift-icon-wrap gift-icon-pink">✝️</div>
+                <div>
+                    <p class="gift-name">Kalung Salib</p>
+                    <p class="gift-meaning">Kalung ini terinspirasi dari Dominic Toretto — karakter yang selalu menitipkan kalung salibnya kepada orang-orang yang paling dia cintai. Setiap kali dia menitipkan kalung itu, itu bukan sekadar pemberian barang. Itu adalah simbol perlindungan, doa, dan sebuah janji bahwa "aku selalu menjagamu, di manapun kamu berada." Dan itu persis yang aku rasakan ketika aku memutuskan untuk memberikan kalung ini kepadamu. Aku mau kamu tahu bahwa aku mendoakanmu setiap hari — di setiap malam senin sampai jumat yang sunyi, di setiap pagi di mana aku nggak bisa mengirim "good morning" langsung ke kamu. Aku mendoakanmu di setiap doaku, dan aku ingin kalung ini menjadi pengingat — setiap kali kamu memegangnya, setiap kali kamu mengenakannya di asrama — bahwa ada seseorang di sini yang mencintaimu lebih dari segalanya dan yang selalu menjagamu meski dari jauh. Kalung ini juga adalah bentuk penghormatan pada iman kita, karena aku percaya bahwa cinta kita ada di bawah naungan-Nya. Tapi lebih dari itu, kalung salib ini adalah janji. Janji bahwa aku akan selalu jadi tempatmu berlindung, bahwa aku akan selalu menjadi orang pertama yang kamu cari saat kamu merasa tidak aman — bahkan di asrama yang baru, bahkan di lingkungan yang masih asing. Dom Toretto menitipkan kalungnya karena dia nggak selalu bisa ada secara fisik, tapi dia mau orang-orang yang dia cintai tahu bahwa hatinya selalu bersama mereka. Dan itu juga yang aku mau. Setiap kali kalung ini menyentuh dadamu, rasakan itu sebagai sentuhan hatiku yang nggak bisa menyentuhmu secara nyata saat ini. Dan kalau kamu merasa takut atau kesepian di asrama, pegang kalung ini, pejamkan mata, dan bayangkan aku ada di sana.</p>
+                </div>
+            </div>
+
+            <div class="gift-item">
+                <div class="gift-icon-wrap gift-icon-pink">💐</div>
+                <div>
+                    <p class="gift-name">Bucket Bunga Pink Putih</p>
+                    <p class="gift-meaning">Ini adalah bunga pertama kita dalam hubungan ini. Bunga pertama. Dalam satu tahun kita bersama, ini baru kali pertama aku memberimu bunga. Dan itu sengaja. Aku sengaja menunda pemberian bunga pertama ini sampai momen yang paling tepat — sampai anniversary pertama kita — supaya bunga ini nggak sekadar jadi bunga biasa, tapi menjadi bunga yang membawa makna yang nggak akan pernah kamu lupakan. Aku memilih warna pink putih karena pink itu lembut, romantis — seperti perasaan yang aku mau kasih ke kamu setiap hari. Dan putih itu murni, bersih — seperti cinta yang aku mau bangun sama kamu, tanpa noda. Perpaduan pink dan putih itu adalah perpaduan antara kelembutan cinta dan kemurnian niat, dan itu persis yang aku mau simbolkan. Dalam satu tahun kita bersama, banyak hal yang nggak sempurna — banyak luka, banyak kesalahan dari kedua sisi. Tapi aku masih percaya bahwa di balik semua ketidaksempurnaan itu, ada sesuatu yang murni. Ada cinta yang murni. Dan bunga pink putih ini adalah representasi dari keyakinan itu. Aku tahu bahwa bunga ini akan layu suatu hari nanti. Tapi biarkan bunganya layu, asal maknanya tetap mekar di hatimu selamanya. Simpan bunga ini keringannya nanti kalau kamu mau, sebagai bukti bahwa di hari anniversary pertama kita — di saat kamu tinggal di asrama dan kita cuma bisa ketemu lewat layar — ada seseorang yang tetap mengirimkan bunga pertamanya dengan seluruh cintanya. Bunga pertama dari sekian banyak bunga yang akan datang di masa depan kita — karena aku berjanji, ini bukan bunga terakhir yang akan kamu terima dariku. Nanti, saat kita nggak lagi terpisahkan, aku akan kasih bunga setiap hari kalau kamu mau.</p>
+                </div>
+            </div>
+
+            <div class="gift-item">
+                <div class="gift-icon-wrap gift-icon-white">👜</div>
+                <div>
+                    <p class="gift-name">Tas Kecil Putih</p>
+                    <p class="gift-meaning">Aku memilih tas kecil putih ini karena aku pengen kamu memakainya di setiap acara pentingmu — ke gereja, ke acara keluarga, ke pesta, ke mana saja yang membuatmu merasa spesial. Setiap kali kamu membawa tas ini, aku ingin kamu ingat bahwa ada seseorang yang selalu mendukungmu, yang selalu bangga padamu, yang selalu ingin melihat kamu tampil cantik dan percaya diri. Aku memilih warna putih karena putih itu bersih, murni, tanpa noda — seperti cinta yang aku mau berikan kepadamu. Cinta yang tanpa syarat, tanpa pamrih, tanpa drama yang nggak perlu — cinta yang bersih, yang datang dari tempat paling jujur di dalam diriku. Tas kecil ini mungkin sederhana, tapi bagiku, ia membawa harapan yang sangat besar. Aku berharap suatu hari nanti — baik itu saat kamu selesai dari LPK, atau bahkan nanti saat kamu sudah di Jepang dan aku bisa menyusul — aku bisa berdiri di sampingmu di gereja. Bukan hanya dalam bentuk tas yang kuberikan, tapi secara nyata, sebagai orang yang paling berhak berada di sisimu. Saat itu, tas ini akan jadi saksi bahwa meski aku pernah jauh — meski aku pernah gagal jadi pacar yang sempurna — aku selalu mempersiapkan diri untuk masa depan kita. Setiap kali kamu mengancingkan tas ini, bayangkan itu adalah aku yang sedang menggenggam tanganmu, menemanimu melangkah ke mana pun kamu pergi. Tas ini kecil, tapi cinta yang aku sematkan di dalamnya jauh lebih besar dari apapun.</p>
+                </div>
+            </div>
+
+            <div class="gift-item">
+                <div class="gift-icon-wrap gift-icon-pink">🎹</div>
+                <div>
+                    <p class="gift-name">Miniatur Grand Piano</p>
+                    <p class="gift-meaning">Ini mungkin hadiah yang paling personal dari semuanya, karena ini berkaitan langsung dengan siapa aku — Zefanya Maxwell Natanael Siregar, seorang musisi, seorang pianist. Piano adalah bagian terpenting dari hidupku, selain kamu. Dan dengan memberikan miniatur grand piano ini kepadamu, seolah-olah aku sedang memberikan bagian terpenting dari diriku untuk kamu simpan. Aku memberikannya agar kamu selalu ingat denganku, agar setiap kali kamu melihatnya di rak atau di meja kamu di asrama, kamu teringat bahwa ada seseorang yang mencintaimu dengan melodi-melodi yang ia mainkan untukmu. Setiap tuts pada piano miniatur ini mewakili setiap nada cinta yang aku mainkan untukmu — dari yang paling lembut saat kamu sedih karena aku bikin kamu badmood, sampai yang paling meriah saat kamu tertawa. Dari yang paling pelan di malam senin sampai jumat di mana aku rindu tapi nggak bisa menghubungimu, sampai yang paling kuat saat akhirnya sabtu datang dan aku bisa ngomong langsung sama kamu. Kamu adalah lagu terindah yang pernah aku mainkan, Alfina. Dan seperti lagu-lagu terbaik, kamu tidak pernah bisa aku lupakan. Letakkan piano ini di tempat yang paling sering kamu lihat di asramu, supaya setiap kali matamu menangkap bentuknya, hatimu langsung teringat padaku — bahwa di suatu tempat yang jauh dari asramumu, ada seseorang yang duduk di depan piano aslinya dan memainkan melodi yang hanya ditujukan untuk satu orang: kamu. Piano miniatur ini adalah janji bahwa suatu hari nanti aku akan memainkan lagu untukmu secara langsung, dan kamu akan duduk di sampingku, mendengarkan, seperti yang selalu kita impikan. Bukan lewat video call. Bukan lewat rekaman. Tapi langsung, berdampingan, seperti dulu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 9: REFLEKSI + LIRIK -->
+    <div class="divider"><div class="divider-line"></div><div class="divider-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><div class="divider-line"></div></div>
+
+    <div class="section" data-animate>
+        <p class="section-label">Bagian Kesembilan</p>
+        <h2 class="section-title">Satu Tahun, dan <em>Sisa Hidup</em></h2>
+        <p class="body-text dropcap">Satu tahun. 365 hari. 8.760 jam. 525.600 menit. Dan di setiap detiknya, ada bagian dari hatiku yang dipenuhi oleh kamu. Itu bukan sekedar angka — itu adalah bukti bahwa aku masih di sini, bahwa aku masih memilihmu, bahwa cinta ini bukanlah api yang menyala sebentar lalu padam, tapi api yang terus dijaga meski angin jarak — dua kali — mencoba memadamkannya.</p>
+        <p class="body-text">Tiga bulan LDR di awal. Lima bulan offline yang seperti mimpi. Lalu empat bulan LDR lagi — kamu di asrama LPK Medan, cuma bisa komunikasi weekend. Itulah perjalanan kita dalam satu tahun. Bukan perjalanan yang mulus. Bukan perjalanan tanpa luka — luka dari kedua sisi, dari dua arah yang berbeda tapi sama-sama nyeri. Tapi <span class="hb">aku nggak akan menukar perjalanan ini dengan apapun</span> — setidaknya selama aku masih punya alasan untuk percaya bahwa ini bisa membaik. Dan aku butuh kamu kasih aku alasan itu.</p>
+
+        <p class="body-text">Kamu pernah bilang pengen banget tidur berdua. Aku juga mau itu, lebih dari yang kamu kira. Tapi aku mau lebih dari itu, Fin. Aku mau sesuatu yang lebih abadi dari sekadar tidur berdua. Aku mau sesuatu yang bahkan kematian nggak bisa pisahkan. Dan lagu yang selalu kita nyanyikan bersama, lagu yang jadi lagu favorit kita berdua — diajarkan aku untuk mengatakannya.</p>
+
+        <div class="lyric-block">
+            <p class="lyric-source">Banda Neira — Sampai Jadi Debu</p>
+            <p class="lyric-line"><span class="em-blue">Kau</span> di liang yang satu,</p>
+            <p class="lyric-line"><span class="em-blue">ku</span> di <span class="em-pink">sebelahmu</span>.</p>
+        </div>
+
+        <p class="body-text">Itu yang aku mau. Bukan cuma tidur berdua malam ini, atau malam besok, atau malam-malam selanjutnya. Aku mau sampai di penghujung hidup kita, di saat semuanya sudah berakhir, di saat tubuh kita sudah nggak bisa lagi berpegangan — di saat itulah, aku masih di sebelahmu. Seperti yang lagu itu bilang. Seperti yang selalu kita nyanyikan bersama dengan senyum setiap kali chorus itu datang. Tapi di balik senyum itu, lirik itu adalah doa. Doa yang kita panjatkan bersama setiap kali lagu itu diputar.</p>
+        <p class="body-text">Dan sekarang, di hari anniversary pertama kita, aku mau resmi mengatakan itu sebagai janji. <span class="hp">Kau di liang yang satu, ku di sebelahmu</span> — itu bukan sekedar lirik lagi buatku, Fin. Itu adalah kontrak yang aku tanda tangani dengan hatiku. Tapi kontrak itu juga butuh dua tanda tangan. Dan aku butuh kamu yakin bahwa kamu juga mau tanda tangan.</p>
+
+        <div class="quote-block">
+            <p>"Aku nggak pernah mau belajar hidup tanpamu. Dan aku berharap kamu juga nggak pernah membiarkan aku sampai di titik di mana aku harus belajar itu."</p>
+        </div>
+
+        <p class="body-text">Ada sesuatu yang aku pelajari dari menjadi seorang pianist: sebuah lagu yang indah bukan hanya soal nada-nada yang benar. Sebuah lagu yang indah adalah tentang <em>ruang hening</em> di antara nada-nada itu. Jeda-jeda yang membuat melodi terasa bernapas, terasa hidup. Dan hubungan kita juga begitu — ada jeda, ada jarak, ada ruang hening di antara kita. Ada senin sampai jumat yang sunyi. Tapi justru di situlah keindahannya — jika kedua belah pihak masih mau mengisi jeda itu dengan rindu. Jika cuma satu pihak yang ngisi, itu bukan jeda lagi. Itu adalah keheningan yang menyakitkan.</p>
+        <p class="body-text">Satu tahun ini adalah lagu pertama kita. Masih banyak lagu yang akan kita tulis bersama — kalau kamu masih mau menulisnya sama aku. Dan aku berharap banget kamu masih mau. Karena meski ada luka, meski ada kesakitan yang tertahan — aku masih mau mencoba. Tapi aku butuh kamu juga mau. Aku butuh kamu juga merasa bahwa hubungan ini worth it untuk diperjuangkan dari dua sisi, bukan cuma dari satu sisi saja.</p>
+        <p class="body-text">Terima kasih sudah sabar menghadapiku — dengan segala kekanak-kanakanku. Tapi tolong juga sabar sama hubungan ini, sabar untuk nggak mudah bilang "putus" setiap kali ada masalah. Karena setiap kali kamu bilang itu, kamu nggak cuma nyakitin aku — kamu juga nggak menghargai apa yang pernah kita bangun bersama. Dan aku yakin, di dalam dirimu yang paling dalam, kamu juga nggak mau menghancurkan sesuatu yang sudah kita rawat selama setahun ini.</p>
+        <p class="body-text">Terima kasih, Alfina Dame Yanti. Untuk semuanya. Untuk yang indah, untuk yang menyakitkan, untuk yang bikin aku mau terus berdiri dan untuk yang hampir bikin aku jatuh. Semuanya. Karena tanpa semuanya, aku nggak akan pernah jadi versi aku yang sekarang — versi yang lebih jujur, lebih paham, dan yang semoga — semoga — bisa jadi lebih baik buat kamu.</p>
+        <p class="body-text">Dan sekarang, silakan buka kotak hadiahmu. Pegang boneka Alfa, pakai kalung salibnya, letakkan bunga pink putihmu di meja asramu, simpan tas putihnya di lemari, dan taruh miniatur piano itu di tempat yang paling kamu lihat setiap hari. Karena setiap barang itu adalah potongan dari hatiku yang kirim untukmu, melewati jarak, melewati luka, melewati semua yang menyakitkan — sampai tepat di tanganmu.</p>
+        <p class="body-text"><span class="hp">Selamat anniversary, sayangku. Aku mencintaimu — dan aku berharap cinta ini cukup kuat buat bikin kita berdua sadar, dan memperbaiki, sebelum terlambat.</span></p>
+    </div>
+
+    <section class="final-section">
+        <div class="section" data-animate>
+            <p class="section-label" style="text-align:center;">Dengan Segenap Hati</p>
+            <p class="final-big">Aku mencintaimu,<br>hari ini, besok,<br>dan <em>selamanya</em>.</p>
+            <p class="final-sign">— Zefanya Maxwell Natanael Siregar</p>
+            <p class="final-date">6 Mei 2025 — Satu Tahun Cinta</p>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const entrance = document.getElementById('entrance');
+    const openBtn = document.getElementById('openBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+
+    openBtn.addEventListener('click', () => {
+        entrance.classList.add('hidden');
+        bgMusic.volume = 0.35;
+        bgMusic.play().then(() => {
+            musicToggle.classList.add('active');
+            musicToggle.classList.remove('paused');
+        }).catch(() => {
+            musicToggle.classList.add('active');
+            musicToggle.classList.add('paused');
+        });
+    });
+
+    let isPlaying = true;
+    musicToggle.addEventListener('click', () => {
+        if (isPlaying) {
+            bgMusic.pause();
+            musicToggle.classList.add('paused');
+        } else {
+            bgMusic.play().then(() => musicToggle.classList.remove('paused'));
+        }
+        isPlaying = !isPlaying;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+
+    const heartsContainer = document.getElementById('heartsContainer');
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('floating-heart');
+        const size = Math.random() * 20 + 10;
+        const left = Math.random() * 100;
+        const duration = Math.random() * 15 + 15;
+        const delay = Math.random() * 10;
+        const isPink = Math.random() > 0.5;
+        heart.style.cssText = `left:${left}%;width:${size}px;height:${size}px;animation-duration:${duration}s;animation-delay:${delay}s;`;
+        const color = isPink ? '#F5C6D0' : '#B8D4E3';
+        heart.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        heartsContainer.appendChild(heart);
+    }
+    for (let i = 0; i < 15; i++) createHeart();
+</script>
+
+</body>
+</html>
